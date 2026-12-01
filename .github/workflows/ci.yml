@@ -31,7 +31,7 @@ env:
 jobs:
 
   version:
-    uses: laerdal/github_actions/.github/workflows/reusable-version.yml@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+    uses: laerdal/github_actions/.github/workflows/reusable-version.yml@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
     with:
       config-file: './.config/version.json'
       output-txt: 'output/version/version.txt'
@@ -73,21 +73,21 @@ jobs:
           distribution: 'temurin'
 
       - name: '📲 Restore .NET workloads'
-        uses: laerdal/github_actions/dotnet@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           command: workload
           arguments: restore '${{ github.workspace }}/${{ env.SOLUTION_PATH }}'
           show-summary: true
 
       - name: '🔄 Restore'
-        uses: laerdal/github_actions/dotnet@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           command: restore
           path: '${{ github.workspace }}/${{ env.SOLUTION_PATH }}'
           show-summary: true
 
       - name: '🏗 Build & Pack'
-        uses: laerdal/github_actions/dotnet@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           command: build
           path: '${{ github.workspace }}/${{ env.SOLUTION_PATH }}'
@@ -100,7 +100,7 @@ jobs:
           show-summary: true
 
       - name: '🏗 Build & Pack (force-dud — net10.0 only, no native bindings)'
-        uses: laerdal/github_actions/dotnet@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           command: build
           path: '${{ github.workspace }}/Laerdal.Dfu/Laerdal.Dfu.csproj'
@@ -118,7 +118,7 @@ jobs:
       # Release below. Signing it and feeding it into Laerdal's own SBOM/dependency-tracking
       # system is a deliberate follow-up, not part of this pipeline.
       - name: '📄 Generate CycloneDX SBOM'
-        uses: laerdal/github_actions/dotnet-cyclonedx@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet-cyclonedx@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           path: '${{ github.workspace }}/${{ env.SOLUTION_PATH }}'
           output: '${{ env.PACKAGE_OUTPUT_PATH }}'
@@ -157,7 +157,7 @@ jobs:
           user: ${{ secrets.NUGET_ORG_USER }}
 
       - name: '🚀 Push to NuGet.org'
-        uses: laerdal/github_actions/dotnet-nuget-upload@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/dotnet-nuget-upload@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           package-path: '${{ github.workspace }}/Artifacts/*.nupkg'
           api-key: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
@@ -184,7 +184,7 @@ jobs:
           path: Artifacts
 
       - name: '🚀 Create GitHub Release'
-        uses: laerdal/github_actions/github-release@8f534aa9d64b01cd26b73cb2ae4b08a39d836cfe # v1.0.83
+        uses: laerdal/github_actions/github-release@c76c057057c787d2ef4c7583be89e046b1dd6881 # v1.0.94
         with:
           tag: ${{ needs.version.outputs.version-fortag }}
           title: 'Release ${{ needs.version.outputs.version-full }}'
